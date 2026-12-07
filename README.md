@@ -24,16 +24,29 @@ Notes:
 
 
 Tools and sources:
+
 https://sentry.io/answers/print-colored-text-to-terminal-with-python/#main-content
+
 https://gist.github.com/Prakasaka/219fe5695beeb4d6311583e79933a009
+
 https://stackoverflow.com/questions/15580303/python-output-complex-line-with-floats-colored-by-value
+
 https://www.alt-codes.net/
+
 https://docs.python.org/3/library/csv.html
+
 https://docs.python.org/3.12/library/functions.html
+
 https://docs.python.org/3/builtins/exceptions.html
+
 https://docs.python.org/3/tutorial/errors.html
+
 https://code.visualstudio.com/docs/terminal/appearance
+
 https://learn.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences
+
 https://realpython.com/ref/builtin-functions/enumerate/
+
 https://realpython.com/python-csv/
+
 
