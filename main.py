@@ -1,31 +1,26 @@
-"""
-Poker Bank Roll and Session Tracker
-Records poker sessions and calculates bankroll history.
+# Poker Bank Roll and Session Tracker
+# Records poker sessions and calculates bankroll history.
 
-Notes: 
-Removed statistics for simplicity.
+# Notes: 
+# Removed statistics for simplicity.
 
-Author: Austin Morris
-Date: 12/06/2026
+# Author: Austin Morris
+# Date: 12/06/2026
 
-
-Tools and sources:
-https://sentry.io/answers/print-colored-text-to-terminal-with-python/#main-content
-https://gist.github.com/Prakasaka/219fe5695beeb4d6311583e79933a009
-https://stackoverflow.com/questions/15580303/python-output-complex-line-with-floats-colored-by-value
-https://www.alt-codes.net/
-https://docs.python.org/3/library/csv.html
-https://docs.python.org/3.12/library/functions.html
-https://docs.python.org/3/builtins/exceptions.html
-https://docs.python.org/3/tutorial/errors.html
-https://code.visualstudio.com/docs/terminal/appearance
-https://learn.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences
-https://realpython.com/ref/builtin-functions/enumerate/
-https://realpython.com/python-csv/
-
-
-
-"""
+# Tools and sources:
+# https://sentry.io/answers/print-colored-text-to-terminal-with-python/#main-content
+# https://gist.github.com/Prakasaka/219fe5695beeb4d6311583e79933a009
+# https://stackoverflow.com/questions/15580303/python-output-complex-line-with-floats-colored-by-value
+# https://www.alt-codes.net/
+# https://docs.python.org/3/library/csv.html
+# https://docs.python.org/3.12/library/functions.html
+# https://docs.python.org/3/builtins/exceptions.html
+# https://docs.python.org/3/tutorial/errors.html
+# https://code.visualstudio.com/docs/terminal/appearance
+# https://learn.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences
+# https://realpython.com/ref/builtin-functions/enumerate/
+# https://realpython.com/python-csv/
+# https://thecodeforge.io/python/python-enumerate/
 
 import csv
 import os
@@ -54,8 +49,8 @@ def getNumber(prompt):
         except ValueError:
             print("Please Enter Numbers Only.")
 """
-#below is the recording of the session, Date and location have no parameters and can take any value, Buyin, cashout, and hoursplayed are locked to numerical values with
-#a loop to validate choice no just go back to main menu. See line 20 "get numbers" thats what validates the numbers only so they dont reset.
+below is the recording of the session, Date and location have no parameters and can take any value, Buyin, cashout, and hoursplayed are locked to numerical values with
+a loop to validate choice no just go back to main menu. See line 20 "get numbers" thats what validates the numbers only so they dont reset.
 """
 def recordSession():
     """Records the session info"""
@@ -77,8 +72,8 @@ def recordSession():
         writer = csv.writer(file)
         writer.writerow([date, location, buyIn, cashOut, hoursPlayed, sessionProfit, hourlyRate])
 """
-#below is session history, with formatting so it shows the session with a better format. 
-#csv seemed simpler compared to json, and txt wasnt as native to python.
+below is session history, with formatting so it shows the session with a better format. 
+csv seemed simpler compared to json, and txt wasnt as native to python.
 """
 def viewSessionHistory():
     """allows pulling the session history from a csv file"""
