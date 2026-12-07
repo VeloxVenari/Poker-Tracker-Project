@@ -7,9 +7,34 @@ Removed statistics for simplicity.
 
 Author: Austin Morris
 Date: 12/06/2026
+
+
+Tools and sources:
+https://sentry.io/answers/print-colored-text-to-terminal-with-python/
+https://gist.github.com/Prakasaka/219fe5695beeb4d6311583e79933a009
+https://stackoverflow.com/questions/15580303/python-output-complex-line-with-floats-colored-by-value
+https://www.alt-codes.net/
+
+
 """
 
 import csv
+import os
+os.system("")
+
+GREEN = "\033[38;2;0;255;65m"
+RED = "\033[38;2;255;49;49m"
+GOLD = "\033[38;2;255;215;0m"
+WHITE = "\033[97m"
+RESET = "\033[0m"
+BOLD = "\033[1m"
+def getProfitColor(amount):
+    if amount > 0:
+        return GREEN
+    elif amount < 0:
+        return RED
+    else:
+        return WHITE
 #getNumbers was a solution to having users add "$" in their bank or buy-ins/cash-outs, it also stopped letters from crashing the program.
 def getNumber(prompt):
     while True:
@@ -32,7 +57,9 @@ def recordSession():
         print("Please Enter more than 0 Hours")
         return
     hourlyRate = sessionProfit / hoursPlayed
-    print(f"Your hourly rate for this session is ${hourlyRate:.2f}")
+    color = getProfitColor(sessionProfit)
+    print(f"{color}Session Profit: ${sessionProfit:.2f}{RESET}")
+    print(f"{color}Hourly Rate: ${hourlyRate:.2f}{RESET}")
     with open("sessions.csv", "a", newline="") as file:
         writer = csv.writer(file)
         writer.writerow([date, location, buyIn, cashOut, hoursPlayed, sessionProfit, hourlyRate])
@@ -58,8 +85,9 @@ def viewSessionHistory():
         print(f"Buy-in: ${float(row[2]):.2f}")
         print(f"Cash-out: ${float(row[3]):.2f}")
         print(f"Hours played: {row[4]}")
-        print(f"Profit: ${float(row[5]):.2f}")
-        print(f"Hourly rate: ${float(row[6]):.2f}")
+        color = getProfitColor(float(row[5]))
+        print(f"{color}Profit: ${float(row[5]):.2f}{RESET}")
+        print(f"{color}Hourly rate: ${float(row[6]):.2f}{RESET}")
     editChoice = input("Enter Session Number to Edit, or 0 to Return to the Main Menu.\n ")
     if editChoice == "0":
         return
@@ -142,21 +170,30 @@ def viewBankrollHistory():
 #for empty cells? i think since bankroll starts at zero tho it should be okay.
     for row in sessions:
         bankRoll += float(row[5])
-        print(f"Date {row[0]} | Bankroll: ${bankRoll:.2f}")
-
+        color = getProfitColor(bankRoll)
+        print(f"Date {row[0]} | {color}Bankroll: ${bankRoll:.2f}{RESET}")
+#ok adding the color wasnt as bad by this point, maybe it was a good idea.
 
 #removed stats for simplicity.
+#dont do this, dont try to add color and fun borders its hard, you have to goodle a lot of stuff and shapes and colors and its not worth it.
+# remember to save every time you add a space or adjust the line up for the menu. 
 def main():
     choice = ""
 
     while choice != "4":
-        print("===== POKER BANKROLL TRACKER =====")
-        print("1. Record Session")
-        print("2. View Session History")
-        print("3. View Bankroll")
-        print("4. Exit")
-
-        choice = input("Enter your choice: ")
+        print(f"{GREEN}╔══════════════════════════════════╗")
+        print(f"{GOLD}{BOLD}  ♥♦♣♠ POKER BANKROLL TRACKER ♥♦♣♠")
+        print(f"{GREEN}╚══════════════════════════════════╝")
+        print()
+        print("[1] Record Session")
+        print("[2] View Session History")
+        print("[3] View Bankroll")
+        print("[4] Exit")
+        print("══════════════════════════════════")
+        print(f"{RESET}")
+#this took too long, the sessions had an error that the first session was all green, trying to figure this out was a nightmare.
+        choice = input(f"{GOLD}: {GREEN}")
+        print(RESET, end="")
         if choice == "1":
             recordSession()
         elif choice == "2":
