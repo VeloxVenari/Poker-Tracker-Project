@@ -10,8 +10,8 @@ Intructor: Dxxxxx Cxxx
 Date Created: 12/2/2026
 
 ## Videos
-- [Code Demo]()
-- [Code Walkthrough]()
+- [Code Demo](https://youtu.be/cPczR-m9t8I)
+- [Code Walkthrough](https://youtu.be/52ux1J1EsF0)
 
 
 
