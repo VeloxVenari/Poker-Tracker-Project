@@ -10,10 +10,19 @@ Date: 12/06/2026
 
 
 Tools and sources:
-https://sentry.io/answers/print-colored-text-to-terminal-with-python/
+https://sentry.io/answers/print-colored-text-to-terminal-with-python/#main-content
 https://gist.github.com/Prakasaka/219fe5695beeb4d6311583e79933a009
 https://stackoverflow.com/questions/15580303/python-output-complex-line-with-floats-colored-by-value
 https://www.alt-codes.net/
+https://docs.python.org/3/library/csv.html
+https://docs.python.org/3.12/library/functions.html
+https://docs.python.org/3/builtins/exceptions.html
+https://docs.python.org/3/tutorial/errors.html
+https://code.visualstudio.com/docs/terminal/appearance
+https://learn.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences
+https://realpython.com/ref/builtin-functions/enumerate/
+https://realpython.com/python-csv/
+
 
 
 """
@@ -29,23 +38,27 @@ WHITE = "\033[97m"
 RESET = "\033[0m"
 BOLD = "\033[1m"
 def getProfitColor(amount):
+    """sets the profit color to green for profit and red for loss"""
     if amount > 0:
         return GREEN
     elif amount < 0:
         return RED
     else:
         return WHITE
-#getNumbers was a solution to having users add "$" in their bank or buy-ins/cash-outs, it also stopped letters from crashing the program.
+
 def getNumber(prompt):
+    """getNumbers was a solution to having users add "$" in their bank or buy-ins/cash-outs, it also stopped letters from crashing the program."""
     while True:
         try:
             return float(input(prompt).replace("$", ""))
         except ValueError:
             print("Please Enter Numbers Only.")
-
+"""
 #below is the recording of the session, Date and location have no parameters and can take any value, Buyin, cashout, and hoursplayed are locked to numerical values with
 #a loop to validate choice no just go back to main menu. See line 20 "get numbers" thats what validates the numbers only so they dont reset.
+"""
 def recordSession():
+    """Records the session info"""
     date = input("Enter session date (MM/DD/YYYY): ")
     location = input("Enter Session Location: ")
     buyIn = getNumber("Enter Buy-In Ammount: ")
@@ -63,10 +76,12 @@ def recordSession():
     with open("sessions.csv", "a", newline="") as file:
         writer = csv.writer(file)
         writer.writerow([date, location, buyIn, cashOut, hoursPlayed, sessionProfit, hourlyRate])
-
+"""
 #below is session history, with formatting so it shows the session with a better format. 
 #csv seemed simpler compared to json, and txt wasnt as native to python.
+"""
 def viewSessionHistory():
+    """allows pulling the session history from a csv file"""
     try:
         with open("sessions.csv", "r") as file:
             reader = csv.reader(file)
@@ -155,6 +170,7 @@ def viewSessionHistory():
 
 #checks to see if there are any files saved for the bankroll history, 132 checks to see if the file has anything saved or if its empty.
 def viewBankrollHistory():
+    """reads the bank roll from the csv file and saves it and updates it"""
     bankRoll = 0
     try:
         with open("sessions.csv", "r") as file:
